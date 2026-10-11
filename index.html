@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Pixel Play — brauzerdə pulsuz mini oyunlar oyna!">
+<title>Pixel Play — Oyun Dünyası</title>
+<style>
+:root{--bg:#090e1d;--panel:#121b32;--panel2:#182442;--line:#2b3b60;--text:#f5f7ff;--muted:#b3bfdc;--mint:#70f0c0;--purple:#9b8cff;--yellow:#ffd66b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263a70 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px max(5%,calc((100% - 1180px)/2));border-bottom:1px solid #ffffff12;background:#0b1226d9;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.logo{font-weight:900;font-size:1.2rem;letter-spacing:.5px;white-space:nowrap}.logo span{color:var(--mint)}
+.logo-mark{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--mint),var(--purple));color:#08101d;margin-right:8px}
+.navlink{color:var(--muted);text-decoration:none;font-weight:700}.navlink:hover{color:var(--mint)}
+.hero{max-width:1180px;margin:auto;padding:76px 24px 48px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #70f0c044;background:#70f0c012;color:var(--mint);padding:8px 13px;border-radius:99px;font-size:.85rem;font-weight:800}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-2px;margin:22px 0 16px}
+.gradient{background:linear-gradient(90deg,var(--mint),#9ab5ff,var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.1rem;line-height:1.7;max-width:620px;margin:0 auto}
+.searchwrap{max-width:540px;margin:27px auto 0;position:relative}
+.searchwrap span{position:absolute;left:16px;top:12px;font-size:1.2rem}
+#search{width:100%;border:1px solid var(--line);background:#101a31;color:var(--text);padding:15px 18px 15px 48px;border-radius:14px;outline:none}
+#search:focus{border-color:var(--mint);box-shadow:0 0 0 3px #70f0c018}
+main{max-width:1180px;margin:auto;padding:12px 24px 70px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 0 20px}
+h2{font-size:1.6rem;margin:0}.sub{color:var(--muted);font-size:.93rem;margin:7px 0 0}
+.count{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:linear-gradient(160deg,#172342,#10182c);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-5px);border-color:#70f0c080;box-shadow:0 16px 40px #0003}
+.art{height:175px;display:grid;place-items:center;position:relative;overflow:hidden;font-size:4.7rem;background:radial-gradient(circle at 30% 20%,#3c5e99,#1b2850 55%,#201a45)}
+.art:before,.art:after{content:"";position:absolute;border:1px solid #ffffff1c;border-radius:50%;width:180px;height:180px;right:-35px;top:-80px}
+.art:after{width:110px;height:110px;right:auto;left:-25px;top:auto;bottom:-65px}
+.art .emoji{position:relative;z-index:1;filter:drop-shadow(0 10px 9px #0005)}
+.card:nth-child(2) .art{background:radial-gradient(circle at 30% 20%,#277d79,#183d52 55%,#172443)}
+.card:nth-child(3) .art{background:radial-gradient(circle at 30% 20%,#96632c,#5b3152 55%,#252044)}
+.card:nth-child(4) .art{background:radial-gradient(circle at 30% 20%,#6a4cb1,#312a69 55%,#171f43)}
+.card:nth-child(5) .art{background:radial-gradient(circle at 30% 20%,#9c3c67,#4d285b 55%,#171f43)}
+.card:nth-child(6) .art{background:radial-gradient(circle at 30% 20%,#567b36,#234b48 55%,#171f43)}
+.cardbody{padding:20px}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tag{font-size:.72rem;font-weight:800;color:var(--mint);background:#70f0c014;border:1px solid #70f0c026;border-radius:99px;padding:4px 8px}
+.card h3{font-size:1.2rem;margin:0 0 8px}.card p{color:var(--muted);line-height:1.55;min-height:48px;margin:0 0 18px}
+.btn{border:0;border-radius:11px;padding:12px 16px;background:var(--mint);color:#07151a;font-weight:900;transition:filter .15s,transform .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.full{width:100%}.btn.secondary{background:#2b3858;color:var(--text)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.empty{display:none;text-align:center;color:var(--muted);padding:38px 10px;border:1px dashed var(--line);border-radius:16px}
+footer{border-top:1px solid #ffffff12;text-align:center;color:var(--muted);padding:28px 18px;font-size:.9rem}
+.modal{position:fixed;inset:0;background:#050816eF;display:none;align-items:center;justify-content:center;padding:18px;z-index:20;overflow:auto}
+.modal.open{display:flex}.panel{width:min(520px,100%);max-height:90vh;overflow:auto;background:linear-gradient(160deg,#1a2748,#10172b);border:1px solid #42557d;border-radius:22px;padding:24px;box-shadow:0 25px 80px #0008;text-align:center}
+.paneltop{display:flex;justify-content:space-between;align-items:center;gap:10px}.panel h2{margin:0;text-align:left}.xbtn{background:#293655;border:0;color:white;border-radius:10px;width:38px;height:38px;font-size:1.2rem}
+#gameArea{padding:18px 0;min-height:150px}#message{color:var(--mint);min-height:26px;font-weight:800}.bigscore{font-size:2rem;font-weight:900;margin:12px}
+.gameinput{max-width:210px;width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:white;margin:7px}
+#reactionTarget{width:100%;min-height:120px;border:0;border-radius:14px;color:white;background:#d84e69;font-weight:900;font-size:1.1rem}
+.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:340px;margin:12px auto}
+.memcard{aspect-ratio:1;border:1px solid #42557d;border-radius:12px;background:#243455;color:white;font-size:1.8rem}
+.memcard.flipped{background:#263f55;border-color:var(--mint)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:56px}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.art{height:150px}.topbar{padding:13px 17px}.hero{padding:48px 18px 36px}main{padding:8px 17px 50px}h1{letter-spacing:-1px}.section-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo"><span class="logo-mark">✦</span>PIXEL <span>PLAY</span></div>
+  <a class="navlink" href="#games">🎮 Oyunlar</a>
+</header>
+<section class="hero">
+  <div class="eyebrow">✦ SƏNİN OYUN MƏKANIN</div>
+  <h1>Oyna. Sına.<br><span class="gradient">Rekordunu qır!</span></h1>
+  <p>Mini oyunlar bir yerdə. Sevdiyin oyunu seç, bacarığını yoxla və əylən!</p>
+  <div class="searchwrap"><span>⌕</span><input id="search" type="search" placeholder="Oyun axtar..." autocomplete="off" aria-label="Oyun axtar"></div>
+</section>
+<main id="games">
+  <div class="section-head"><div><h2>🔥 Oyun kitabxanası</h2><p class="sub">Seç, başla və əylən!</p></div><div class="count" id="count">6 oyun</div></div>
+  <div class="grid" id="gameList">
+    <article class="card" data-title="Klik yarışı" data-desc="Klik sürət yarış">
+      <div class="art"><span class="emoji">🖱️</span></div><div class="cardbody"><div class="tags"><span class="tag">SÜRƏT</span><span class="tag">10 SANİYƏ</span></div><h3>Klik yarışı</h3><p>10 saniyədə bacardığın qədər klik et və nəticəni gör.</p><button class="btn full" onclick="startGame('click')">İndi oyna ↗</button></div>
+    </article>
+    <article class="card" data-title="Rəqəmi tap" data-desc="rəqəm məntiq tapmaca">
+      <div class="art"><span class="emoji">🔢</span></div><div class="cardbody"><div class="tags"><span class="tag">MƏNTİQ</span><span class="tag">TAPMACA</span></div><h3>Rəqəmi tap</h3><p>1-dən 100-ə qədər gizli rəqəmi tapmağa çalış.</p><button class="btn full" onclick="startGame('guess')">İndi oyna ↗</button></div>
+    </article>
+    <article class="card" data-title="Reaksiya testi" data-desc="reaksiya sürət refleks">
+      <div class="art"><span class="emoji">⚡</span></div><div class="cardbody"><div class="tags"><span class="tag">REFLEKS</span><span class="tag">SÜRƏT</span></div><h3>Reaksiya testi</h3><p>Yaşıl rəng görünən kimi klik et. Nə qədər sürətlisən?</p><button class="btn full" onclick="startGame('reaction')">İndi oyna ↗</button></div>
+    </article>
+    <article class="card" data-title="Yaddaş kartları" data-desc="yaddaş kart cütlük">
+      <div class="art"><span class="emoji">🧠</span></div><div class="cardbody"><div class="tags"><span class="tag">YADDAŞ</span><span class="tag">PUZZLE</span></div><h3>Yaddaş kartları</h3><p>Eyni şəkilləri tap və bütün cütlükləri aç.</p><button class="btn full" onclick="startGame('memory')">İndi oyna ↗</button></div>
+    </article>
+    <article class="card" data-title="Daş kağız qayçı" data-desc="daş kağız qayçı klassik">
+      <div class="art"><span class="emoji">✊</span></div><div class="cardbody"><div class="tags"><span class="tag">KLASSİK</span><span class="tag">1 OYUNÇU</span></div><h3>Daş, kağız, qayçı</h3><p>Kompüterə qarşı oyna. Kim daha çox raund qazanacaq?</p><button class="btn full" onclick="startGame('rps')">İndi oyna ↗</button></div>
+    </article>
+    <article class="card" data-title="Riyaziyyat sürəti" data-desc="riyaziyyat hesablama toplama">
+      <div class="art"><span class="emoji">➕</span></div><div class="cardbody"><div class="tags"><span class="tag">BEYİN</span><span class="tag">SÜRƏT</span></div><h3>Riyaziyyat sürəti</h3><p>Vaxt bitməmiş riyazi misallara düzgün cavab ver.</p><button class="btn full" onclick="startGame('math')">İndi oyna ↗</button></div>
+    </article>
+  </div>
+  <div class="empty" id="empty">Bu axtarışa uyğun oyun tapılmadı. Başqa söz yoxla 🙂</div>
+</main>
+<footer>© 2026 Pixel Play · Hazırla, oyna, əylən! 💚</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+ <div class="panel">
+  <div class="paneltop"><h2 id="gameTitle">Oyun</h2><button class="xbtn" onclick="closeGame()" aria-label="Bağla">✕</button></div>
+  <div id="gameArea"></div><p id="message" aria-live="polite"></p>
+  <button class="btn secondary" onclick="closeGame()">Oyundan çıx</button>
+ </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const modal=$('modal'),area=$('gameArea'),message=$('message'),title=$('gameTitle');
+let interval=null,timeout=null,clicks=0,secret=0,attempts=0,startedAt=0,gameToken=0,mathScore=0,mathTime=20,mathAnswer=0,locked=false,firstCard=null,matches=0,memMoves=0;
+function clearTimers(){clearInterval(interval);clearTimeout(timeout);interval=null;timeout=null}
+function startGame(type){
+ clearTimers();gameToken++;const token=gameToken;message.textContent='';area.innerHTML='';modal.classList.add('open');
+ if(type==='click'){
+  title.textContent='🖱️ Klik yarışı';clicks=0;let remaining=10;let running=false;
+  area.innerHTML=`<p>10 saniyədə neçə dəfə klik edə bilərsən?</p><div class="bigscore" id="score">0</div><button class="btn" id="clickBtn">BAŞLA!</button><p id="countdown">10 saniyə</p>`;
+  $('clickBtn').onclick=()=>{if(!running){running=true;$('clickBtn').textContent='KLIK ET!';interval=setInterval(()=>{if(token!==gameToken)return;remaining--;$('countdown').textContent='Qalıb: '+remaining+' saniyə';if(remaining<=0){clearInterval(interval);interval=null;running=false;$('clickBtn').disabled=true;message.textContent='Nəticən: '+clicks+' klik! 🎉';}},1000)}if(running){clicks++;$('score').textContent=clicks}};
+ }
+ if(type==='guess'){
+  title.textContent='🔢 Rəqəmi tap';secret=Math.floor(Math.random()*100)+1;attempts=0;
+  area.innerHTML=`<p>1 ilə 100 arasında gizli rəqəmi tap.</p><input class="gameinput" id="guessInput" type="number" min="1" max="100" placeholder="Rəqəmini yaz"><br><button class="btn" id="guessBtn">Yoxla</button><p>Cəhd: <span id="attempts">0</span></p>`;
+  const check=()=>{let n=Number($('guessInput').value);if(!Number.isInteger(n)||n<1||n>100){message.textContent='1 ilə 100 arasında tam rəqəm yaz.';return}attempts++;$('attempts').textContent=attempts;if(n===secret){message.textContent='Düz tapdın! 🎉 '+attempts+' cəhdə!';$('guessBtn').disabled=true}else message.textContent=n<secret?'Daha böyük rəqəm yoxla ⬆️':'Daha kiçik rəqəm yoxla ⬇️'};
+  $('guessBtn').onclick=check;$('guessInput').onkeydown=e=>{if(e.key==='Enter')check()};$('guessInput').focus();
+ }
+ if(type==='reaction'){
+  title.textContent='⚡ Reaksiya testi';area.innerHTML=`<p>Başla düyməsinə bas, qırmızı sahənin yaşıl olmasını gözlə.</p><button id="reactionTarget">BAŞLA</button>`;
+  const target=$('reactionTarget');let state='ready';
+  target.onclick=()=>{if(state==='ready'){state='waiting';target.textContent='Gözlə...';message.textContent='Yaşıl olana qədər basma!';timeout=setTimeout(()=>{if(token!==gameToken)return;state='go';target.style.background='#20b875';target.textContent='İNDİ BAS!';startedAt=performance.now()},1200+Math.random()*3000)}else if(state==='waiting'){clearTimeout(timeout);state='ready';target.textContent='YENİDƏN BAŞLA';message.textContent='Tez tərpəndin! Yaşıl rəngi gözlə.'}else if(state==='go'){let ms=Math.round(performance.now()-startedAt);state='done';target.textContent='YENİDƏN OYNA';message.textContent='Reaksiya vaxtın: '+ms+' ms!';}else{state='ready';target.style.background='#d84e69';target.textContent='BAŞLA';message.textContent=''}};
+ }
+ if(type==='memory'){
+  title.textContent='🧠 Yaddaş kartları';const symbols=['🍉','🚀','🐱','🎮','🍉','🚀','🐱','🎮'];symbols.sort(()=>Math.random()-.5);firstCard=null;matches=0;memMoves=0;locked=false;
+  area.innerHTML=`<p>Eyni şəkilləri cüt-cüt tap.</p><p>Gediş: <span id="moves">0</span> · Cüt: <span id="pairs">0</span>/4</p><div class="memorygrid" id="memorygrid"></div>`;
+  symbols.forEach((sym,i)=>{const b=document.createElement('button');b.className='memcard';b.textContent='?';b.dataset.sym=sym;b.dataset.index=i;b.onclick=()=>{if(locked||b.classList.contains('flipped')||b.dataset.done)return;b.classList.add('flipped');b.textContent=sym;if(!firstCard){firstCard=b;return}memMoves++;$('moves').textContent=memMoves;if(firstCard.dataset.sym===b.dataset.sym){firstCard.dataset.done='1';b.dataset.done='1';matches++;$('pairs').textContent=matches;firstCard=null;if(matches===4)message.textContent='Əla! Bütün cütləri '+memMoves+' gedişə tapdın! 🎉'}else{locked=true;const prev=firstCard;timeout=setTimeout(()=>{prev.classList.remove('flipped');prev.textContent='?';b.classList.remove('flipped');b.textContent='?';firstCard=null;locked=false},650)}};$('memorygrid').appendChild(b)});
+ }
+ if(type==='rps'){
+  title.textContent='✊ Daş, kağız, qayçı';let you=0,bot=0;
+  area.innerHTML=`<p>Birini seç!</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn" data-pick="daş">✊ Daş</button><button class="btn" data-pick="kağız">✋ Kağız</button><button class="btn" data-pick="qayçı">✌️ Qayçı</button></div><div class="bigscore" id="rpsscore">0 : 0</div><p id="rpsresult">Sən : Kompüter</p>`;
+  area.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{const p=b.dataset.pick;const opts=['daş','kağız','qayçı'];const c=opts[Math.floor(Math.random()*3)];let res=p===c?'Heç-heçə!':((p==='daş'&&c==='qayçı')||(p==='kağız'&&c==='daş')||(p==='qayçı'&&c==='kağız'))?'Bu raundu sən qazandın! 🎉':'Bu raundu kompüter qazandı.';if(res.startsWith('Bu raundu sən'))you++;else if(res.startsWith('Bu raundu kompüter'))bot++;$('rpsscore').textContent=you+' : '+bot;$('rpsresult').textContent='Sən: '+p+' · Kompüter: '+c+' — '+res});
+ }
+ if(type==='math'){
+  title.textContent='➕ Riyaziyyat sürəti';mathScore=0;mathTime=20;
+  area.innerHTML=`<p>20 saniyədə mümkün qədər çox misal həll et.</p><div class="bigscore" id="mathclock">20</div><div class="bigscore" id="mathquestion"></div><input class="gameinput" id="mathinput" type="number" placeholder="Cavabın"><br><button class="btn" id="mathsubmit">Cavabla</button><p>Xal: <span id="mathscore">0</span></p>`;
+  const next=()=>{const a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*20)+1;const op=Math.random()<.5?'+':'−';mathAnswer=op==='+'?a+b:a-b;$('mathquestion').textContent=`${a} ${op} ${b} = ?`;$('mathinput').value='';$('mathinput').focus()};
+  const submit=()=>{if(Number($('mathinput').value)===mathAnswer){mathScore++;$('mathscore').textContent=mathScore;message.textContent='Düzdür!';next()}else message.textContent='Bir də yoxla!'};
+  $('mathsubmit').onclick=submit;$('mathinput').onkeydown=e=>{if(e.key==='Enter')submit()};next();
+  interval=setInterval(()=>{if(token!==gameToken)return;mathTime--;$('mathclock').textContent=mathTime;if(mathTime<=0){clearInterval(interval);interval=null;$('mathsubmit').disabled=true;$('mathinput').disabled=true;message.textContent='Vaxt bitdi! Xalın: '+mathScore+' 🏆'}},1000);
+ }
+}
+function closeGame(){clearTimers();gameToken++;modal.classList.remove('open')}
+$('search').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('az').trim();let visible=0;document.querySelectorAll('.card').forEach(card=>{const hay=(card.dataset.title+' '+card.dataset.desc).toLocaleLowerCase('az');const match=hay.includes(q);card.style.display=match?'':'none';if(match)visible++});$('count').textContent=visible+' oyun';$('empty').style.display=visible?'none':'block'});
+modal.addEventListener('click',e=>{if(e.target===modal)closeGame()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+</script>
+</body>
+</html>
